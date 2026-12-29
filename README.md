@@ -1,4 +1,7 @@
+
+### Live demo: https://anas-clipmind.streamlit.app
 # AI Meeting Assistant
+
 
 An AI powered meeting assistant built with Python that helps turn meeting recordings into useful information. It can transcribe audio, summarize discussions, extract important decisions and action items, and let users ask questions about their meetings.
 
