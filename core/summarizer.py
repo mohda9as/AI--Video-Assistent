@@ -12,7 +12,7 @@ def get_llm():
 
 def split_transcript(transcript: str) -> list:
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size = 3000,
+        chunk_size = 12000,
         chunk_overlap = 200
     )
 
