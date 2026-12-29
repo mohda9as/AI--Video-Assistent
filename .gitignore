@@ -4,3 +4,10 @@ venv/
 __pycache__/
 *.py[cod]
 .streamlit/secrets.toml
+
+.env
+.venv/
+downloades/
+vector_db/
+app_old.py
+app_backup.py
