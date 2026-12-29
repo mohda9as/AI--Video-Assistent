@@ -8,7 +8,7 @@ from core.transcriber import transcribe_all
 from core.summarizer import summarize, generate_title, get_llm
 from core.rag_engine import build_rag_chain, ask_question
 
-st.set_page_config(page_title="ClipMind", page_icon="icon.png", layout="wide")
+st.set_page_config(page_title="ClipMind", page_icon="assets/icon.png", layout="wide")
 
 st.markdown("""
 <style>
