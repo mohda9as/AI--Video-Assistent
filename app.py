@@ -1,3 +1,6 @@
+import os
+import tempfile
+
 import streamlit as st
 from dotenv import load_dotenv
 
@@ -83,12 +86,12 @@ if r is None:
     st.markdown(SEARCH_BOX_CSS, unsafe_allow_html=True)
     line = "Paste a video, get the key points, then ask it anything."
     st.markdown(
-        '<div class="hero"><h1>Watch less, Know more.</h1>'
+        '<div class="hero"><h1>Watch less. Know more.</h1>'
         f'<p aria-label="{line}">{typed(line)}</p></div>',
         unsafe_allow_html=True,
     )
     with st.form("video"):
-        c1, c2, c3 = st.columns([5, 1.6, 1.3], vertical_alignment="center")
+        c1, clip, c2, c3 = st.columns([4.4, 0.8, 1.6, 1.3], vertical_alignment="center")
         source = c1.text_input(
             "Video link or file path",
             placeholder="YouTube link ya file path",
@@ -98,17 +101,31 @@ if r is None:
             "Video language", ["English", "Hinglish"], label_visibility="collapsed"
         )
         go = c3.form_submit_button("Analyse", type="primary", use_container_width=True)
+        with clip.popover("📎", help="Upload a video or audio file"):
+            upload = st.file_uploader(
+                "Upload a video or audio file",
+                type=["mp4", "mkv", "mov", "webm", "mp3", "wav", "m4a"],
+            )
 
     if go:
-        if not source.strip():
-            st.warning("Paste a video link or file path first.")
+        if upload is None and not source.strip():
+            st.warning("Paste a video link or upload a file first.")
         else:
+            path = None
             try:
+                if upload is not None:
+                    suffix = os.path.splitext(upload.name)[1]
+                    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as f:
+                        f.write(upload.getbuffer())
+                        path = f.name
                 with st.spinner("Watching your video. This can take a few minutes."):
-                    st.session_state.result = analyse(source.strip(), language.lower())
+                    st.session_state.result = analyse(path or source.strip(), language.lower())
                 st.rerun()
             except Exception as e:
                 st.error(f"Could not analyse this video: {e}")
+            finally:
+                if path and os.path.exists(path):
+                    os.remove(path)
 else:
     top, new = st.columns([5, 1], vertical_alignment="center")
     top.title(r["title"])
