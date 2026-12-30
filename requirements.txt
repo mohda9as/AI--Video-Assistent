@@ -47,3 +47,5 @@ langchain-text-splitters
 audioop-lts; python_version >= "3.13"
 langchain-groq
 deno
+
+google-genai>=2.0

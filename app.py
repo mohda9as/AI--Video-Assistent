@@ -52,9 +52,36 @@ st.session_state.setdefault("result", None)
 st.session_state.setdefault("chat", [])
 
 
+def is_youtube(source):
+    return source.startswith("http") and ("youtube.com" in source or "youtu.be" in source)
+
+
+def youtube_transcript(url):
+    # Gemini reads public YouTube videos from the link, so nothing is downloaded
+    from google import genai
+
+    interaction = genai.Client().interactions.create(
+        model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
+        input=[
+            {"type": "video", "uri": url},
+            {
+                "type": "text",
+                "text": "Write a full transcript of the speech in this video, in English. "
+                "Translate any Hindi speech into English. Return only the transcript.",
+            },
+        ],
+    )
+    if not interaction.output_text:
+        raise ValueError("Gemini returned no transcript for this video.")
+    return interaction.output_text
+
+
 def analyse(source, language):
-    transcript = transcribe_all(process_input(source), language)
-    summary = summarize(transcript)
+    if is_youtube(source):
+        transcript = youtube_transcript(source)
+    else:
+        transcript = transcribe_all(process_input(source), language)
+    summary = get_llm().invoke('Write a detailed summary in 250 to 400 words, with short headings and bullet points. Use only this transcript: ' + transcript).content if len(transcript) < 20000 else summarize(transcript)
     takeaways = get_llm().invoke(
         "List the 5 most important takeaways as short bullet points. "
         "Use only this summary:\n\n" + summary
@@ -86,7 +113,7 @@ if r is None:
     st.markdown(SEARCH_BOX_CSS, unsafe_allow_html=True)
     line = "Paste a video, get the key points, then ask it anything."
     st.markdown(
-        '<div class="hero"><h1>Watch less. Know more.</h1>'
+        '<div class="hero"><h1>Watch less, Know more.</h1>'
         f'<p aria-label="{line}">{typed(line)}</p></div>',
         unsafe_allow_html=True,
     )
