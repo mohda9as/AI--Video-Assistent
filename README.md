@@ -1,5 +1,11 @@
 
-### Live demo: https://anas-clipmind.streamlit.app
+**🔗 Live Demo:** [ClipMind- AI Video Summariser ](https://anas-clipmind.streamlit.app)
+## ⚠️ Before You Start
+- **English video:** choose **English**. **Hindi or Hinglish video:** choose **Hinglish**.
+- YouTube links work only for **public** videos. If a link fails, upload the file with 📎.
+- Start with a short video (2 to 5 minutes).
+- **Error 429:** free limit used up. **Error 503:** service busy. Try again later.
+- AI can make mistakes, so check important points.
 # AI Meeting Assistant
 
 
