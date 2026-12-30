@@ -60,7 +60,8 @@ def youtube_transcript(url):
     # Gemini reads public YouTube videos from the link, so nothing is downloaded
     from google import genai
 
-    interaction = genai.Client().interactions.create(
+    client = genai.Client()
+    interaction = client.interactions.create(
         model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
         input=[
             {"type": "video", "uri": url},
